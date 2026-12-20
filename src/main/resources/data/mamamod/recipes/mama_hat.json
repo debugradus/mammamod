@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "LLL",
+    "L L"
+  ],
+  "key": {
+    "W": { "item": "minecraft:white_wool" },
+    "L": { "item": "minecraft:leather" }
+  },
+  "result": {
+    "item": "minecraft:leather_helmet",
+    "count": 1,
+    "nbt": "{mama:\"hat\",display:{Name:'{\"text\":\"Мамина шапка\",\"color\":\"light_purple\",\"italic\":false}',color:16733695}}"
+  }
+}

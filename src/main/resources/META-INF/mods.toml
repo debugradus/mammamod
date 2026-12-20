@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All rights reserved"
+
+[[mods]]
+modId="mamamod"
+version="1.0.0"
+displayName="Мод на маму"
+authors="Gradus TV"
+description='''
+Мама звонит, проверяет, врёшь ли ты, наказывает тапком и гордится тобой.
+Цель — убить дракона и не расстроить маму.
+'''
+displayTest="IGNORE_SERVER_VERSION"
+
+[[dependencies.mamamod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.mamamod]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
