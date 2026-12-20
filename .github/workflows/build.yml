@@ -2,7 +2,11 @@ name: Build mod
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -21,3 +25,15 @@ jobs:
         with:
           name: mamamod
           path: build/libs/*.jar
+      - name: Save jar to dist branch
+        run: |
+          mkdir -p /tmp/dist
+          cp build/libs/*.jar /tmp/dist/
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan dist-tmp
+          git rm -rf --cached . > /dev/null
+          cp /tmp/dist/*.jar .
+          git add -f *.jar
+          git commit -m "Build ${GITHUB_SHA::7}"
+          git push -f origin HEAD:dist
